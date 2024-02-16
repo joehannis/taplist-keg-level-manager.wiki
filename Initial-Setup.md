@@ -1,4 +1,4 @@
-##### A paid subscription to [taplist.io](https://taplist.io) is required
+**A paid subscription to [taplist.io](https://taplist.io) is required**
 
 Log into your taplist.io account and select 'Account' in the navigation bar and then 'Integrations'. Create and API key and copy it. The key you need will start with 'secret-'
 
@@ -10,9 +10,9 @@ Your tap information will be populated. Enter the amount you've served from the 
 
 https://github.com/joehannis/taplist-keg-level-manager/blob/main/taplist-keg-level-manager-main.png
 
-#### Build Instructions
+**Build Instructions**
 
-##### Required
+**Required**
 
 You will need to have [docker](https://www.docker.com) installed on your system
 
@@ -67,4 +67,4 @@ In your terminal, navigate to the file containing your ```docker-compose.yml``` 
 
 The interface can be accessed at ```http://localhost:4173``` on your local machine or ```<ip_address>:4173``` from another device on the network.
 
-#### If you use this and enjoy it, please consider [buying me a beer](https://www.buymeacoffee.com/joehannisjp) 🍺!
+**If you use this and enjoy it, please consider [buying me a beer](https://www.buymeacoffee.com/joehannisjp) 🍺!**

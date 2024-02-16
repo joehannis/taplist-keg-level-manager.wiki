@@ -6,4 +6,12 @@
 | Arduino Uno R3| For the sensor to work, you need a power pin, ground pin and an interrupt pin. The Arduino Uno has 2 interrupt pins so you will be able to run 2 flow sensors simultaneously. If you need more, you can upgrade to an Arduino Mega|
 | Jumper cables | Cables to connect the flow sensor to the Arduino |
 
-<h3>Instructions</h3>
+<h3>Requirements</h3>
+
+**Please complete [Initial Setup](https://github.com/joehannis/taplist-keg-level-manager/wiki/Initial-Setup) before attempting this**
+
+For this installation, you will need:
+
+- Node.js (18+)
+- npm
+- Arduino IDE

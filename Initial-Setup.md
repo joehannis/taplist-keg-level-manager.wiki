@@ -4,11 +4,11 @@ Log into your taplist.io account and select 'Account' in the navigation bar and 
 
 Run the Taplist Keg Level Manager and enter your venue name and the API Key.
 
-![](https://github.com/joehannis/taplist-keg-level-manager/blob/main/taplist-keg-level-manager-first.png)
+![](https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/taplist-keg-level-manager-first.png)
 
 Your tap information will be populated. Enter the amount you've served from the keg in ml and the tap will be updated. Press 'Reset' to reset to the default full volume for the keg selected.
 
-https://github.com/joehannis/taplist-keg-level-manager/blob/main/taplist-keg-level-manager-main.png
+![](https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/taplist-keg-level-manager-main.png)
 
 **Build Instructions**
 

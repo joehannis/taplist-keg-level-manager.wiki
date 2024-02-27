@@ -1,3 +1,5 @@
+![](https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/taplist-keg-level-manager-main.png)
+
 **A paid subscription to [taplist.io](https://taplist.io) is required**
 
 Log into your taplist.io account and select 'Account' in the navigation bar and then 'Integrations'. Create and API key and copy it. The key you need will start with 'secret-'

@@ -43,7 +43,7 @@ networks:
 
 ```
 
-Insert your venue and API key into the file.
+Insert your venue and API key into the file (do not use any quotation marks).
 
 In your terminal, navigate to the file containing your ```docker-compose.yml``` and run ```docker-compose up -d```
 

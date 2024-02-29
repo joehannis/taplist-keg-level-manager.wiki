@@ -41,9 +41,9 @@ A very simple circuit. Connect the yello wire to pin 2 on the Arduino, the red w
 
 - On your machine, download this file and place it in a new directory: [flowOne.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/flowOne.js)
 
-- Navigate to the new directory in terminal, and run `npm install johnny-five`
+- Navigate to the new directory in terminal, and run `npm init -y` and then `npm install johnny-five`
 
-- Now run `node flowOne.js`
+- Now run `node flowOne.js disown &`
 
 - If setup is a success, you will see this screen 
 
@@ -59,7 +59,7 @@ In the body of the file, change `flowPin` from `2` to `3`
 
 <img src="https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/flowPin.png" width=600 />
 
-In a separate terminal window to the one running `flowOne.js`, run `node flowTwo.js`.
+In a separate terminal window to the one running `flowOne.js`, run `node flowTwo.js & disown`.
 
 Repeat for the amount of interrupt pins available on your device.
 

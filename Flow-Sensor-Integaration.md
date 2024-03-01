@@ -21,7 +21,7 @@ For this installation, you will need:
 
 **Hardware**
 
-A very simple circuit. Connect the yello wire to pin 2 on the Arduino, the red wire to the 5V pin and the black wire to the GND pin.
+A very simple circuit. Connect the yellow wire to pin 2 on the Arduino, the red wire to the 5V pin and the black wire to the GND pin.
 
 <img src="https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/wiring.jpg" width=600/>
 
@@ -39,11 +39,11 @@ A very simple circuit. Connect the yello wire to pin 2 on the Arduino, the red w
 
 **Local Machine**
 
-- On your machine, download this file and place it in a new directory: [flowOne.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/flowOne.js)
+- On your machine, download this file and place it in a new directory: [flow.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/flow.js)
 
 - Navigate to the new directory in terminal, and run `npm init -y` and then `npm install johnny-five`
 
-- Now run `node flowOne.js disown &`
+- Now run `node flow.js disown &`
 
 - If setup is a success, you will see this screen 
 
@@ -53,15 +53,38 @@ A very simple circuit. Connect the yello wire to pin 2 on the Arduino, the red w
 
 Each sensor requires an interrupt pin. To add more sensors, connect the red wire to 5v and black wire to ground as before, then (for the Arduino Uno) connect the yellow wire to pin 3.
 
-Download the [flowOne.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/flowOne.js) file again to the same directory, but this time rename it to `flowTwo.js`.
+Download the [flow.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/flow.js).
 
-In the body of the file, change `flowPin` from `2` to `3`
+In the body of the file, you can see blocks of code that include creating a variable that contain the flow sensor, and then running the code to track the liquid passing through, such as this below:
 
-<img src="https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/flowPin.png" width=600 />
+<img src="https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/code-block.png" width=600 />
 
-In a separate terminal window to the one running `flowOne.js`, run `node flowTwo.js & disown`.
+The number in the brackets at `Sensor.Digital()` is the interrupt pin you have the flow sensor connected to. You can copy and paste this code block in the file to add more flow sensors. Make sure when you do this that you change any variable names to `flowSensorTwo`, `flowSensorThree` etc etc. You also need to update the number in the brackets at `startTaplistUpdate()` to include the tap number on Taplist.io that you want this flow sensor to update.
 
-Repeat for the amount of interrupt pins available on your device.
+
+<h3>Run at boot</h3>
+
+In the same folder as your flow.js file, download this file: [checkArduinoAndStart.js](https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/checkArduinoAndStart.js).
+
+Run `npm install serialport`
+
+With the Arduino connected via USB, run `lsusb` to find the vendorId and productId. In the example below the vendorId is `1d6b` and the productId is `0002`:
+
+<img src="https://github.com/joehannis/taplist-keg-level-manager/blob/arduino/images/id.png" width=600 />
+
+Insert these into the file you downloaded here:
+
+<img src="https://github.com/joehannis/taplist-keg-level-manager/blob/main/images/id-code.png" width=600 />
+
+Now you need to run `crontab -e`, and paste this in:
+
+`@reboot /bin/bash -c "echo $(date) >> ~/flow/flow.log && node ~/flow/flow.js >> ~/flow/flow.log 2>&1"`
+
+My code is stored in a folder called `flow`, but change the directory name accordingly.
+
+Save the file and reboot. The script will run on every time you reboot and check to see if the Arduino is connected. If it isn't, it will check again every minute, and then execute the `flow.js` file once it is connected. Logs will be stored in `flow.log` within the same directory.
+
+
 
 
 

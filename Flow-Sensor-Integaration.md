@@ -82,7 +82,7 @@ Now you need to run `crontab -e`, and paste this in:
 
 My code is stored in a folder called `flow`, but change the directory name accordingly.
 
-Save the file and reboot. The script will run on every time you reboot and check to see if the Arduino is connected. If it isn't, it will check again every minute, and then execute the `flow.js` file once it is connected. Logs will be stored in `flow.log` within the same directory.
+Save the file and reboot. The script will run every time you reboot and check to see if the Arduino is connected. If it isn't, it will check again every minute, and then execute the `flow.js` file once it is connected. Logs will be stored in `flow.log` within the same directory.
 
 
 

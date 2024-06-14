@@ -25,6 +25,9 @@ services:
     environment:
       - VENUE=<INSERT VENUE NAME HERE>
       - AUTH_TOKEN=<INSERT API KEY HERE>
+      #Optional
+      - BREWFATHER_ID=<INSERT BREWFATHER USER ID HERE>
+      - BREWFATHER_API=<INSERT BREWFATHER API KEY HERE>
 
   frontend:
     image: joehannis/taplist-keg-level-manager:frontend-latest

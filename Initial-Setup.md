@@ -48,7 +48,7 @@ networks:
 
 ```
 
-Insert your venue and API key into the file (do not use any quotation marks).
+Insert your venue and API key into the file (do not use any quotation marks). You can optionally add your Brewfather User ID and API Key to use the 'Coming Next' feature.
 
 In your terminal, navigate to the file containing your ```docker-compose.yml``` and run ```docker-compose up -d```
 

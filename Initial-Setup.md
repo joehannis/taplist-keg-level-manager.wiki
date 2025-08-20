@@ -32,7 +32,7 @@ services:
   frontend:
     image: joehannis/taplist-keg-level-manager:frontend-latest
     ports:
-      - "4173:4173"
+      - "4173:80"
     depends_on:
       - api
     networks:
